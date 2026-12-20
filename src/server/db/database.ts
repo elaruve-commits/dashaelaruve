@@ -673,7 +673,7 @@ export function initSchema(db: Database.Database): void {
   }
 }
 
-function seedInitialData(db: Database.Database): void {
+export function seedInitialData(db: Database.Database): void {
   // 1. Default Locations (Ludhiana primary default)
   const locCount = db.prepare('SELECT COUNT(*) as c FROM locations').get() as { c: number };
   if (locCount.c === 0) {

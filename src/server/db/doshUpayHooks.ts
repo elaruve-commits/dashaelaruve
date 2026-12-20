@@ -2,7 +2,7 @@ export interface DoshUpayHookSeed {
   phrase_key: string;
   language: 'hi' | 'en';
   category: 'opening_hook';
-  sentiment: 'neutral' | 'positive' | 'caution';
+  sentiment: 'neutral' | 'positive' | 'cautious';
   text: string;
   tags: string[];
   cooldown_days: number;
@@ -92,7 +92,7 @@ export function buildDoshUpayHooks(): DoshUpayHookSeed[] {
         phrase_key: `DU_HOOK_HI_${String(idx).padStart(4, '0')}`,
         language: 'hi',
         category: 'opening_hook',
-        sentiment: fi % 3 === 0 ? 'positive' : fi % 3 === 1 ? 'neutral' : 'caution',
+        sentiment: fi % 3 === 0 ? 'positive' : fi % 3 === 1 ? 'neutral' : 'cautious',
         text: HI_FRAMES[fi].replace('{S}', subj),
         tags: ['dosh_upay', discipline, `du_subj_${si + 1}`, 'hook'],
         cooldown_days: 90,
@@ -109,7 +109,7 @@ export function buildDoshUpayHooks(): DoshUpayHookSeed[] {
         phrase_key: `DU_HOOK_EN_${String(idx).padStart(4, '0')}`,
         language: 'en',
         category: 'opening_hook',
-        sentiment: fi % 3 === 0 ? 'positive' : fi % 3 === 1 ? 'neutral' : 'caution',
+        sentiment: fi % 3 === 0 ? 'positive' : fi % 3 === 1 ? 'neutral' : 'cautious',
         text: EN_FRAMES[fi].replace('{S}', subj),
         tags: ['dosh_upay', discipline, `du_subj_${si + 1}`, 'hook'],
         cooldown_days: 90,

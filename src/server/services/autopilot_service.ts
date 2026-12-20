@@ -814,7 +814,7 @@ export function listBrandGroups(db: Database.Database): BrandGroupView[] {
               SUM(CASE WHEN is_active = 1 AND language = 'hi' THEN 1 ELSE 0 END) AS active_hi,
               SUM(CASE WHEN is_active = 1 AND language = 'en' THEN 1 ELSE 0 END) AS active_en
        FROM phrases
-       WHERE brand_group_id IS NOT NULL AND category IN ('hook', 'reel_hook_3rashi')
+       WHERE brand_group_id IS NOT NULL AND category IN ('hook', 'reel_hook_3rashi', 'opening_hook')
        GROUP BY brand_group_id`
     )
     .all() as Array<{ brand_group_id: number; total_active: number; active_hi: number; active_en: number }>;

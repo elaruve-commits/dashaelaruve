@@ -116,7 +116,7 @@ interface BrandTestLabProps {
     id: number;
     name: string;
     languageScope: 'hi' | 'en' | 'common';
-    contentTypes: Array<'panchang' | 'rashifal' | 'numerology' | 'knowledge'>;
+    contentTypes: Array<'panchang' | 'rashifal' | 'numerology' | 'knowledge' | 'dosh_upay' | 'vastu'>;
     signMode: 'top3' | 'all12' | 'triple4' | 'none';
     videoFormat: 'vertical' | 'landscape' | 'square';
   };
@@ -141,7 +141,7 @@ export const BrandTestLab: React.FC<BrandTestLabProps> = ({
   const availableTopics = brandGroup.contentTypes.length > 0 ? brandGroup.contentTypes : ['rashifal' as const];
 
   const [mediaType, setMediaType] = useState<'video' | 'carousel' | 'image'>(preselectedMediaType || 'video');
-  const [contentType, setContentType] = useState<'panchang' | 'rashifal' | 'numerology' | 'knowledge'>(availableTopics[0]);
+  const [contentType, setContentType] = useState<'panchang' | 'rashifal' | 'numerology' | 'knowledge' | 'dosh_upay' | 'vastu'>(availableTopics[0]);
   const [language, setLanguage] = useState<'hi' | 'en'>(brandGroup.languageScope === 'en' ? 'en' : 'hi');
   const [selectedTemplateId, setSelectedTemplateId] = useState<string>(preselectedTemplateId || 'auto');
   const [rashiMode, setRashiMode] = useState<'triple' | 'single'>(

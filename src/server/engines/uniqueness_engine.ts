@@ -84,7 +84,10 @@ export function selectUniquePhrase(
     brandGroupId?: number | null;
   }
 ): UniquenessCheckResult {
-  const isHookCat = params.category === 'hook' || params.category === 'reel_hook_3rashi';
+  const isHookCat =
+    params.category === 'hook' ||
+    params.category === 'reel_hook_3rashi' ||
+    params.category === 'opening_hook';
   const shouldFilterBrand = Boolean(params.brandGroupId && isHookCat);
   const shouldFilterCategory = Boolean(!shouldFilterBrand && params.brandCategoryId && isHookCat);
   const allCategory = (

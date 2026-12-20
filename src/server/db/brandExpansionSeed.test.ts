@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import Database from 'better-sqlite3';
-import { initSchema } from './database';
+import { initSchema, seedInitialData } from './database';
 import { resolveBrandExpansionSlug, seedBrandExpansionPacks } from './brandExpansionSeed';
 import { importBrandDesignPack } from '../services/brand_studio_service';
 
@@ -13,6 +13,7 @@ function makeFreshTempDb() {
   const dbPath = path.join(dir, 'test.db');
   const db = new Database(dbPath);
   initSchema(db);
+  seedInitialData(db);
   return {
     db,
     cleanup: () => {

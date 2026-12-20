@@ -7,7 +7,7 @@ export interface StudioHookItem {
   phraseKey: string;
   brandGroupId: number;
   language: 'hi' | 'en';
-  category: 'hook' | 'reel_hook_3rashi';
+  category: 'hook' | 'reel_hook_3rashi' | 'opening_hook';
   sentiment: 'positive' | 'neutral' | 'cautious';
   text: string;
   cooldownDays: number;
@@ -19,7 +19,7 @@ interface BrandHooksTabProps {
   brandGroupId: number;
   brandName: string;
   defaultLanguage: 'hi' | 'en';
-  defaultCategory: 'hook' | 'reel_hook_3rashi';
+  defaultCategory: 'hook' | 'reel_hook_3rashi' | 'opening_hook';
   hooks: StudioHookItem[];
   isAdmin: boolean;
   onRefresh: () => void;
@@ -43,7 +43,7 @@ export const BrandHooksTab: React.FC<BrandHooksTabProps> = ({
 
   const [newHookText, setNewHookText] = useState('');
   const [newHookLang, setNewHookLang] = useState<'hi' | 'en'>(defaultLanguage);
-  const [newHookCat, setNewHookCat] = useState<'hook' | 'reel_hook_3rashi'>(defaultCategory);
+  const [newHookCat, setNewHookCat] = useState<'hook' | 'reel_hook_3rashi' | 'opening_hook'>(defaultCategory);
   const [newHookSentiment, setNewHookSentiment] = useState<'positive' | 'neutral' | 'cautious'>('neutral');
   const [newHookCooldown, setNewHookCooldown] = useState(14);
   const [showBulkHooks, setShowBulkHooks] = useState(false);
@@ -56,7 +56,10 @@ export const BrandHooksTab: React.FC<BrandHooksTabProps> = ({
     const q = hookSearch.trim().toLowerCase();
     return hooks.filter((h) => {
       if (hookLangFilter !== 'all' && h.language !== hookLangFilter) return false;
-      if (hookCatFilter !== 'all' && h.category !== hookCatFilter) return false;
+      if (hookCatFilter !== 'all') {
+        if (hookCatFilter === 'hook' && h.category !== 'hook' && h.category !== 'opening_hook') return false;
+        if (hookCatFilter === 'reel_hook_3rashi' && h.category !== 'reel_hook_3rashi') return false;
+      }
       if (q && !h.text.toLowerCase().includes(q) && !h.phraseKey.toLowerCase().includes(q)) return false;
       return true;
     });

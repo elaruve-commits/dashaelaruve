@@ -846,7 +846,8 @@ function fitBroadcastTextToBox(params: {
   lineHeightMult?: number;
   maxBoxHeight?: number;
 }): { fontSize: number; lines: string[]; truncated: boolean; lineHeight: number } {
-  const { text, maxWidth, maxFont, minFont, maxLines, isBold, lineHeightMult = 1.44, maxBoxHeight } = params;
+  const { text: rawText, maxWidth, maxFont, minFont, maxLines, isBold, lineHeightMult = 1.44, maxBoxHeight } = params;
+  const text = rawText || '';
   let fontSize = maxFont;
   let lineHeight = Math.round(fontSize * lineHeightMult);
   let wrapped = wrapTextLinesWithOverflow(text, maxWidth, fontSize, maxLines, isBold);
@@ -1005,7 +1006,7 @@ export function validateBroadcastSlideLayout(params: {
   const maxLines = isVertical ? 7 : isWide ? 8 : 5;
 
   const fitted = fitBroadcastTextToBox({
-    text: meta.guidanceText,
+    text: meta.guidanceText || '',
     maxWidth: maxCardW,
     maxFont: startFont,
     minFont,
@@ -1016,13 +1017,13 @@ export function validateBroadcastSlideLayout(params: {
   });
 
   const devanagariOk =
-    validateDevanagariIntegrity(meta.guidanceText) &&
-    validateDevanagariIntegrity(meta.remedyText) &&
-    validateDevanagariIntegrity(meta.ctaTagline) &&
-    meta.panchangRows.every((r) => validateDevanagariIntegrity(r.value)) &&
+    validateDevanagariIntegrity(meta.guidanceText || '') &&
+    validateDevanagariIntegrity(meta.remedyText || '') &&
+    validateDevanagariIntegrity(meta.ctaTagline || '') &&
+    (meta.panchangRows || []).every((r) => validateDevanagariIntegrity(r?.value || '')) &&
     (!meta.rashiSpot ||
-      (validateDevanagariIntegrity(meta.rashiSpot.signTitle) &&
-        validateDevanagariIntegrity(meta.rashiSpot.miniPanchang)));
+      (validateDevanagariIntegrity(meta.rashiSpot.signTitle || '') &&
+        validateDevanagariIntegrity(meta.rashiSpot.miniPanchang || '')));
 
   const warnings: string[] = [];
   if (fitted.truncated) warnings.push(`Broadcast guidance card wrapped to ${maxLines} safe lines.`);

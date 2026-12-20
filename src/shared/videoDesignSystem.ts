@@ -1126,7 +1126,8 @@ export function wrapTextLinesWithOverflow(
   maxLines = 10,
   isBold = false
 ): { lines: string[]; truncated: boolean; maxLineWidthPx: number } {
-  const words = text.replace(/\n+/g, ' ').trim().split(/\s+/).filter(Boolean);
+  const safeText = text || '';
+  const words = safeText.replace(/\n+/g, ' ').trim().split(/\s+/).filter(Boolean);
   const lines: string[] = [];
   let current = '';
   let truncated = false;

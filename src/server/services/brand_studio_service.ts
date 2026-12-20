@@ -332,9 +332,9 @@ export function clearBrandDesigns(db: Database.Database, brandGroupId: number): 
 export function listBrandHooks(
   db: Database.Database,
   brandGroupId: number,
-  filters?: { language?: 'hi' | 'en'; category?: 'hook' | 'reel_hook_3rashi'; search?: string; limit?: number }
+  filters?: { language?: 'hi' | 'en'; category?: 'hook' | 'reel_hook_3rashi' | 'opening_hook'; search?: string; limit?: number }
 ): BrandHookItem[] {
-  const where: string[] = [`brand_group_id = ?`, `category IN ('hook', 'reel_hook_3rashi')`];
+  const where: string[] = [`brand_group_id = ?`, `category IN ('hook', 'reel_hook_3rashi', 'opening_hook')`];
   const args: Array<string | number> = [brandGroupId];
 
   if (filters?.language) {
@@ -597,7 +597,7 @@ export function importStarterHooksForBrand(
     db
       .prepare(
         `SELECT COUNT(*) AS c FROM phrases
-         WHERE brand_group_id = ? AND is_active = 1 AND category IN ('hook', 'reel_hook_3rashi')`
+         WHERE brand_group_id = ? AND is_active = 1 AND category IN ('hook', 'reel_hook_3rashi', 'opening_hook')`
       )
       .get(brandGroupId) as { c: number }
   ).c;
@@ -637,7 +637,7 @@ export function deleteBrandHook(db: Database.Database, brandGroupId: number, hoo
 
 export function clearBrandHooks(db: Database.Database, brandGroupId: number): number {
   const info = db
-    .prepare(`DELETE FROM phrases WHERE brand_group_id = ? AND category IN ('hook', 'reel_hook_3rashi')`)
+    .prepare(`DELETE FROM phrases WHERE brand_group_id = ? AND category IN ('hook', 'reel_hook_3rashi', 'opening_hook')`)
     .run(brandGroupId);
   return info.changes;
 }
@@ -657,10 +657,10 @@ export function getBrandReadinessSummary(db: Database.Database, brandGroupId: nu
       `SELECT SUM(CASE WHEN is_active = 1 THEN 1 ELSE 0 END) AS total_active,
               SUM(CASE WHEN is_active = 1 AND language = 'hi' THEN 1 ELSE 0 END) AS active_hi,
               SUM(CASE WHEN is_active = 1 AND language = 'en' THEN 1 ELSE 0 END) AS active_en,
-              SUM(CASE WHEN is_active = 1 AND category = 'hook' THEN 1 ELSE 0 END) AS active_opening,
+              SUM(CASE WHEN is_active = 1 AND category IN ('hook', 'opening_hook') THEN 1 ELSE 0 END) AS active_opening,
               SUM(CASE WHEN is_active = 1 AND category = 'reel_hook_3rashi' THEN 1 ELSE 0 END) AS active_3rashi
        FROM phrases
-       WHERE brand_group_id = ? AND category IN ('hook', 'reel_hook_3rashi')`
+       WHERE brand_group_id = ? AND category IN ('hook', 'reel_hook_3rashi', 'opening_hook')`
     )
     .get(brandGroupId) as {
     total_active: number | null;

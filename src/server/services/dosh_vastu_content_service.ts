@@ -194,9 +194,8 @@ export function buildDoshUpayVideoSlides(
     category: 'opening_hook',
     seedHex: makeSeedHex(`du|${params.brandGroupId ?? 0}|${params.date}|${entry.entry_key}|${params.language}`),
     referenceDateStr: params.date,
-    recordUsage: Boolean(params.claimHook),
+    alreadyChosenHashes: new Set<string>(),
     brandGroupId: params.brandGroupId ?? null,
-    strictBrandOnly: Boolean(params.brandGroupId),
   });
   const hookText = pickedHook?.phrase?.text || (isHi ? entry.summary_hi : entry.summary_en);
 
@@ -285,7 +284,7 @@ export function buildDoshUpayVideoSlides(
       durationSec: 4.0,
       stage: 'closing',
       narrationText: caution,
-      broadcastMeta: { ...baseMeta, featureTitle: isHi ? 'सावधानी एवं संदेश' : 'Mindful Guidance', guidanceText: caution },
+      broadcastMeta: { ...baseMeta, featureTitle: isHi ? 'सावधानी एवं संदेश' : 'Mindful Guidance', guidanceText: caution, remedyText: rem1 },
     },
   ];
 
@@ -331,9 +330,8 @@ export function buildVastuVideoSlides(
     category: 'opening_hook',
     seedHex: makeSeedHex(`vs|${params.brandGroupId ?? 0}|${params.date}|${entry.entry_key}|${params.language}`),
     referenceDateStr: params.date,
-    recordUsage: Boolean(params.claimHook),
+    alreadyChosenHashes: new Set<string>(),
     brandGroupId: params.brandGroupId ?? null,
-    strictBrandOnly: Boolean(params.brandGroupId),
   });
   const hookText = pickedHook?.phrase?.text || (isHi ? entry.rule_hi : entry.rule_en);
   const title = isHi ? entry.title_hi : entry.title_en;
